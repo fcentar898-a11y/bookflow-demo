@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BookFlow Pro — Online Appointment Booking & CRM</title>
+<style>
+:root{--bg:#f8fafc;--card:#fff;--primary:#2563eb;--pdark:#1d4ed8;--dark:#0f172a;--text:#1e293b;--muted:#64748b;--border:#e2e8f0;--green:#16a34a;--amber:#d97706}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{background:var(--bg);color:var(--text);line-height:1.5}
+.banner{background:#1e293b;color:#f8fafc;text-align:center;padding:8px 16px;font-size:13px;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
+.badge-live{background:var(--primary);color:#fff;padding:2px 8px;border-radius:999px;font-weight:700;font-size:11px}
+nav{background:var(--card);border-bottom:1px solid var(--border);padding:16px 32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.brand{font-size:20px;font-weight:800;color:var(--dark);cursor:pointer}
+.brand span{color:var(--primary)}
+.nav-btns{display:flex;gap:10px;align-items:center}
+.btn{padding:10px 18px;border-radius:8px;border:none;font-weight:600;font-size:14px;cursor:pointer;transition:.15s;display:inline-block}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--pdark)}
+.btn-dark{background:var(--dark);color:#fff}
+.btn-outline{background:#fff;color:var(--text);border:1px solid var(--border)}
+.btn-sm{padding:6px 10px;font-size:12px;border-radius:6px}
+.btn-ok{background:#dcfce7;color:#166534}
+.btn-info{background:#dbeafe;color:#1e40af}
+.btn-del{background:#fee2e2;color:#991b1b}
+.wrap{max-width:1140px;margin:34px auto;padding:0 20px}
+.hidden{display:none!important}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:start}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+h1{font-size:36px;font-weight:800;color:var(--dark);line-height:1.15;margin-bottom:12px}
+.sub{color:var(--muted);font-size:16px;margin-bottom:24px}
+.svc-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.price{font-size:18px;font-weight:800;color:var(--primary)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:26px;box-shadow:0 4px 12px rgba(15,23,42,.03)}
+.card h3{font-size:20px;margin-bottom:16px;color:var(--dark)}
+.fg{margin-bottom:14px}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:5px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;font-size:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.alert-ok{background:#dcfce7;border:1px solid #86efac;color:#166534;padding:12px;border-radius:8px;margin-bottom:14px;font-size:14px}
+.alert-err{background:#fee2e2;border:1px solid #fca5a5;color:#991b1b;padding:12px;border-radius:8px;margin-bottom:14px;font-size:14px}
+.login-box{max-width:420px;margin:40px auto}
+.hint{background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;padding:10px 12px;border-radius:8px;font-size:13px;margin-bottom:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px}
+.kpi-t{font-size:12px;font-weight:700;text-transform:uppercase;color:var(--muted)}
+.kpi-v{font-size:28px;font-weight:800;color:var(--dark);margin-top:4px}
+.admin-grid{display:grid;grid-template-columns:2fr 1fr;gap:24px;align-items:start}
+@media(max-width:960px){.admin-grid{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--border)}
+th{font-size:11px;text-transform:uppercase;color:var(--muted)}
+.st{padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700}
+.st-PENDING{background:#fef3c7;color:#92400e}
+.st-CONFIRMED{background:#dbeafe;color:#1e40af}
+.st-COMPLETED{background:#dcfce7;color:#166534}
+.svc-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}
+</style>
+</head>
+<body>
+<div class="banner">
+  <span class="badge-live">LIVE INTERACTIVE DEMO</span>
+  <span>BookFlow Pro — Java Spring Boot Appointment Booking &amp; Client CRM</span>
+  <span>| Admin Credentials: <strong>admin</strong> / <strong>admin123</strong></span>
+</div>
+<nav>
+  <div class="brand" onclick="go('public')">BookFlow <span>Pro</span></div>
+  <div class="nav-btns">
+    <a class="btn btn-outline" onclick="go('public')">Public Booking Page</a>
+    <a class="btn btn-dark" id="navLogin" onclick="go('login')">Admin CRM Login &rarr;</a>
+    <a class="btn btn-primary hidden" id="navAdmin" onclick="go('admin')">Admin Dashboard</a>
+    <a class="btn btn-outline hidden" id="navOut" onclick="doLogout()">Logout</a>
+  </div>
+</nav>
+<div id="v-public" class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Book Your Appointment Online in Seconds</h1>
+      <p class="sub">Choose a service, select your preferred date and time slot, and submit your booking request online.</p>
+      <h3 style="margin-bottom:12px;font-size:16px;">Available Services &amp; Pricing</h3>
+      <div id="pubServices"></div>
+    </div>
+    <div class="card">
+      <h3>Schedule an Appointment</h3>
+      <div id="bookOk" class="alert-ok hidden">Appointment submitted! Click <strong>Admin CRM Login</strong> above to manage it live.</div>
+      <div class="fg"><label>Select Service *</label><select id="bSvc"></select></div>
+      <div class="row2">
+        <div class="fg"><label>Full Name *</label><input id="bName" placeholder="Sarah Jenkins"></div>
+        <div class="fg"><label>Email *</label><input type="email" id="bEmail" placeholder="sarah@example.com"></div>
+      </div>
+      <div class="row2">
+        <div class="fg"><label>Phone *</label><input id="bPhone" placeholder="+1 555-234-5678"></div>
+        <div class="fg"><label>Preferred Date *</label><input type="date" id="bDate"></div>
+      </div>
+      <div class="fg"><label>Time Slot *</label>
+        <select id="bTime"><option>09:00 AM</option><option>10:30 AM</option><option>01:00 PM</option><option>03:30 PM</option><option>05:00 PM</option></select>
+      </div>
+      <div class="fg"><label>Notes (Optional)</label><textarea id="bNotes" rows="2" placeholder="Project details or special requests..."></textarea></div>
+      <a class="btn btn-primary" style="width:100%;text-align:center;" onclick="addBooking()">Confirm Appointment Request &rarr;</a>
+    </div>
+  </div>
+</div>
+
+<div id="v-login" class="wrap hidden">
+  <div class="login-box card">
+    <h3>Admin CRM Sign In</h3>
+    <div class="hint"><strong>Demo Credentials (Pre-filled):</strong><br>Username: <code>admin</code> &nbsp;|&nbsp; Password: <code>admin123</code></div>
+    <div id="logErr" class="alert-err hidden">Invalid credentials. Use <strong>admin</strong> / <strong>admin123</strong>.</div>
+    <div class="fg"><label>Username</label><input id="lUser" value="admin"></div>
+    <div class="fg"><label>Password</label><input type="password" id="lPass" value="admin123"></div>
+    <a class="btn btn-primary" style="width:100%;text-align:center;" onclick="doLogin()">Sign In to Dashboard</a>
+  </div>
+</div>
+
+<div id="v-admin" class="wrap hidden">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px;">
+    <div><h2 style="font-size:26px;">Admin CRM Dashboard</h2><p style="color:var(--muted);font-size:14px;">Manage appointments, track projected revenue, and update services.</p></div>
+    <a class="btn btn-outline btn-sm" onclick="resetAll()">Reset Demo Data</a>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><div class="kpi-t">Total Bookings</div><div class="kpi-v" id="kTot">0</div></div>
+    <div class="kpi"><div class="kpi-t">Pending Approval</div><div class="kpi-v" style="color:var(--amber);" id="kPen">0</div></div>
+    <div class="kpi"><div class="kpi-t">Confirmed / Completed</div><div class="kpi-v" style="color:var(--primary);" id="kCon">0</div></div>
+    <div class="kpi"><div class="kpi-t">Projected Revenue</div><div class="kpi-v" style="color:var(--green);" id="kRev">$0.00</div></div>
+  </div>
+  <div class="admin-grid">
+    <div class="card">
+      <h3>Client Appointments</h3>
+      <div style="overflow-x:auto;">
+        <table><thead><tr><th>Client</th><th>Service</th><th>Date &amp; Time</th><th>Status</th><th>Actions</th></tr></thead><tbody id="tblBody"></tbody></table>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Service Catalog &amp; Pricing</h3>
+      <div id="admServices" style="margin-bottom:18px;"></div>
+      <h4 style="font-size:14px;margin-bottom:10px;">Add New Service</h4>
+      <div class="fg"><input id="sName" placeholder="Service Name"></div>
+      <div class="row2">
+        <div class="fg"><input type="number" id="sDur" placeholder="Minutes (60)"></div>
+        <div class="fg"><input type="number" step="0.01" id="sPrice" placeholder="Price ($)"></div>
+      </div>
+      <div class="fg"><input id="sDesc" placeholder="Short description"></div>
+      <a class="btn btn-primary" style="width:100%;text-align:center;" onclick="addSvc()">+ Add Service</a>
+    </div>
+    <script>
+const initSvc=[
+{id:1,name:"1-on-1 Business Strategy Consultation",dur:60,price:120,desc:"Comprehensive audit and growth roadmap."},
+{id:2,name:"Executive Coaching Session",dur:45,price:95,desc:"Focused leadership and productivity coaching."},
+{id:3,name:"Technical Architecture Review",dur:90,price:180,desc:"In-depth system design and scalability review."}
+];
+const initBook=[
+{id:101,name:"Michael Vance",email:"m.vance@enterprise.io",svc:"Technical Architecture Review",price:180,date:"2026-12-18",time:"10:30 AM",status:"CONFIRMED"},
+{id:102,name:"Elena Rostova",email:"elena@brightstudio.com",svc:"1-on-1 Business Strategy Consultation",price:120,date:"2026-12-19",time:"01:00 PM",status:"PENDING"},
+{id:103,name:"David Kim",email:"dkim@fintechlabs.co",svc:"Executive Coaching Session",price:95,date:"2026-12-16",time:"03:30 PM",status:"COMPLETED"}
+];
+let svcs=JSON.parse(localStorage.getItem("bf_s"))||[...initSvc];
+let books=JSON.parse(localStorage.getItem("bf_b"))||[...initBook];
+let auth=sessionStorage.getItem("bf_a")==="1";
+function save(){localStorage.setItem("bf_s",JSON.stringify(svcs));localStorage.setItem("bf_b",JSON.stringify(books))}
+function go(v){
+["public","login","admin"].forEach(x=>document.getElementById("v-"+x).classList.add("hidden"));
+if(v==="admin"&&!auth)v="login";
+document.getElementById("v-"+v).classList.remove("hidden");
+document.getElementById("navLogin").classList.toggle("hidden",auth);
+document.getElementById("navAdmin").classList.toggle("hidden",!auth);
+document.getElementById("navOut").classList.toggle("hidden",!auth);
+render();
+}
+function doLogin(){
+if(document.getElementById("lUser").value.trim()==="admin"&&document.getElementById("lPass").value.trim()==="admin123"){
+auth=true;sessionStorage.setItem("bf_a","1");document.getElementById("logErr").classList.add("hidden");go("admin");
+}else{document.getElementById("logErr").classList.remove("hidden")}
+}
+function doLogout(){auth=false;sessionStorage.removeItem("bf_a");go("public")}
+function addBooking(){
+const nm=document.getElementById("bName").value.trim(),em=document.getElementById("bEmail").value.trim();
+if(!nm||!em)return alert("Please enter your name and email.");
+const s=svcs.find(x=>x.id==document.getElementById("bSvc").value)||svcs[0];
+books.unshift({id:Date.now(),name:nm,email:em,svc:s.name,price:s.price,date:document.getElementById("bDate").value,time:document.getElementById("bTime").value,status:"PENDING"});
+save();document.getElementById("bName").value="";document.getElementById("bEmail").value="";document.getElementById("bPhone").value="";document.getElementById("bNotes").value="";
+document.getElementById("bookOk").classList.remove("hidden");render();
+}
+function setSt(id,st){const b=books.find(x=>x.id===id);if(b){b.status=st;save();render()}}
+function delBook(id){books=books.filter(x=>x.id!==id);save();render()}
+function addSvc(){
+const nm=document.getElementById("sName").value.trim(),dur=parseInt(document.getElementById("sDur").value),pr=parseFloat(document.getElementById("sPrice").value),ds=document.getElementById("sDesc").value.trim();
+if(!nm||!dur||!pr)return alert("Please fill service name, duration, and price.");
+svcs.push({id:Date.now(),name:nm,dur:dur,price:pr,desc:ds||"Professional service session."});
+save();document.getElementById("sName").value="";document.getElementById("sDur").value="";document.getElementById("sPrice").value="";document.getElementById("sDesc").value="";render();
+}
+function delSvc(id){if(svcs.length>1){svcs=svcs.filter(x=>x.id!==id);save();render()}}
+function resetAll(){svcs=[...initSvc];books=[...initBook];save();render()}
+function render(){
+const ps=document.getElementById("pubServices"),sel=document.getElementById("bSvc"),as=document.getElementById("admServices");
+ps.innerHTML="";sel.innerHTML="";as.innerHTML="";
+svcs.forEach(s=>{
+ps.innerHTML+=`<div class="svc-card"><div><h4>${s.name}</h4><p style="font-size:13px;color:var(--muted);">${s.desc} (${s.dur} mins)</p></div><div class="price">$${Number(s.price).toFixed(2)}</div></div>`;
+sel.innerHTML+=`<option value="${s.id}">${s.name} — $${Number(s.price).toFixed(2)} (${s.dur} min)</option>`;
+as.innerHTML+=`<div class="svc-row"><div><strong style="font-size:14px;">${s.name}</strong><div style="font-size:12px;color:var(--muted);">${s.dur} mins &bull; $${Number(s.price).toFixed(2)}</div></div><a class="btn btn-sm btn-del" onclick="delSvc(${s.id})">Remove</a></div>`;
+});
+document.getElementById("kTot").textContent=books.length;
+document.getElementById("kPen").textContent=books.filter(b=>b.status==="PENDING").length;
+document.getElementById("kCon").textContent=books.filter(b=>b.status!=="PENDING").length;
+document.getElementById("kRev").textContent="$"+books.reduce((a,b)=>a+Number(b.price),0).toFixed(2);
+const tb=document.getElementById("tblBody");tb.innerHTML="";
+books.forEach(b=>{
+tb.innerHTML+=`<tr><td><strong>${b.name}</strong><br><span style="font-size:12px;color:var(--muted);">${b.email}</span></td><td>${b.svc}<br><strong style="font-size:12px;color:var(--primary);">$${Number(b.price).toFixed(2)}</strong></td><td>${b.date}<br><span style="font-size:12px;color:var(--muted);">${b.time}</span></td><td><span class="st st-${b.status}">${b.status}</span></td><td><div style="display:flex;gap:5px;flex-wrap:wrap;">${b.status==="PENDING"?`<a class="btn btn-sm btn-info" onclick="setSt(${b.id},'CONFIRMED')">Confirm</a>`:""}${b.status!=="COMPLETED"?`<a class="btn btn-sm btn-ok" onclick="setSt(${b.id},'COMPLETED')">Complete</a>`:""}<a class="btn btn-sm btn-del" onclick="delBook(${b.id})">Delete</a></div></td></tr>`;
+});
+}
+function setDate(){const d=new Date();d.setDate(d.getDate()+2);document.getElementById("bDate").value=d.toISOString().split("T")[0]}
+setDate();render();
+</script>
+</body>
+</html>
+
+  </div>
+</div>
